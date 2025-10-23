@@ -1,0 +1,37 @@
+{
+  "fr": {
+
+    "front-error": "Erreur : {0}",
+    "front-crypto-already-opened": "Une autre instance de l'application est déjà en cours d'exécution.",
+    "front-crypto-not-valid-command": "Commande non valide, voici la syntaxe : cryptosoft.exe [encrypt, decrypt] <fichier_source> <fichier_dest> <langue>",
+    "front-success": "Le fichier ({0}) a bien été copié dans le fichier ({1}) !",
+
+    "crypto-handler-get-keys-error": "Erreur lors de la récupération de la clé et du vecteur d'initialisation : {0}",
+    "crypto-handler-no-data-error": "Aucune donnée trouvée dans le fichier JSON ({0})",
+    "crypto-handler-no-input-file": "Fichier introuvable ({0})",
+    "crypto-handler-encrypt-file-error": "Erreur lors du chiffrement du fichier ({0} -> {1}) : {2}",
+    "crypto-handler-decrypt-file-error": "Erreur lors du déchiffrement du fichier ({0} -> {1}) : {2}",
+
+    "tranlator-get-possible-languages-error": "Erreur lors de la récupération des langages possibles : {0}",
+    "translator-no-key-language-found": "Aucune clé de langue trouvée",
+    "translator-set-key-language-error": "Erreur lors de la modification de la langue",
+    "translator-this-language": "Français"
+  },
+  "en": {
+    "front-error": "Error : {0}",
+    "front-crypto-already-opened": "Another instance of the software is already executing.",
+    "front-crypto-not-valid-command": "Not a valid command, here is the syntax : cryptosoft.exe [encrypt, decrypt] <source_file> <dest_file> <language>",
+    "front-success": "The file ({0}) has been successfully copied to the file ({1}) !",
+
+    "crypto-handler-get-keys-error": "Error when getting the key and the initialization vector : {0}",
+    "crypto-handler-no-data-error": "No data found in the JSON file ({0})",
+    "crypto-handler-no-input-file": "File not found ({0})",
+    "crypto-handler-encrypt-file-error": "Error during the file's encryption ({0} -> {1}) : {2}",
+    "crypto-handler-decrypt-file-error": "Error during the file's decryption ({0} -> {1}) : {2}",
+
+    "tranlator-get-possible-languages-error": "Error when loading all the possible languages : {0}",
+    "translator-no-key-language-found": "No key language found",
+    "translator-set-key-language-error": "Error when modifying the app language",
+    "translator-this-language": "English"
+  }
+}

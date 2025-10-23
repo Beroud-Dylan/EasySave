@@ -1,0 +1,149 @@
+﻿<Window x:Class="Front_WPF.Pages.Index.IndexWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:converters="clr-namespace:Front_WPF.Logics.Converters"
+        xmlns:components="clr-namespace:Front_WPF.Pages.Components"
+        mc:Ignorable="d"
+        Title="Menu" Background="#f3f3f3"
+        WindowState="Maximized" MinWidth="1300" MinHeight="740" Closing="Window_Closing">
+
+    <Window.Resources>
+        <!-- Converteurs -->
+        <converters:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        
+       <!-- Styles des onglets -->
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="#4b576f"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+
+        <DataTemplate x:Key="TabItemHeaderTemplate">
+            <Grid Margin="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="160"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" Width="20" Height="20" VerticalAlignment="Center" Source="{Binding Icon}" />
+                <TextBlock Grid.Column="2" Text="{Binding Text}" TextWrapping="Wrap" TextAlignment="Left" VerticalAlignment="Center" HorizontalAlignment="Left" />
+            </Grid>
+        </DataTemplate>
+
+        <Style TargetType="TabItem">
+            <Setter Property="HeaderTemplate" Value="{StaticResource TabItemHeaderTemplate}" />
+
+            <Setter Property="Background" Value="#3f72d9"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10 7"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Border" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderBrush="#214082" BorderThickness="0, 1">
+                            <ContentPresenter x:Name="ContentSite" HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Header"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#3664c2"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#2f58ad"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#A9A9A9" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Animations -->
+        <Storyboard x:Key="CollapseSidebar">
+            <DoubleAnimation Storyboard.TargetName="Sidebar" Storyboard.TargetProperty="Width" From="200" To="40" Duration="0:0:0.3" />
+        </Storyboard>
+        <Storyboard x:Key="ExpandSidebar">
+            <DoubleAnimation Storyboard.TargetName="Sidebar" Storyboard.TargetProperty="Width" From="40" To="200" Duration="0:0:0.3" />
+        </Storyboard>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#e0e0e0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Label x:Name="LabelGreet" Grid.Column="1" Content="EasySave" FontSize="35" FontWeight="Bold" FontFamily="Microsoft YaHei UI" Margin="0 10 20 10" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid x:Name="Sidebar" Grid.Column="0" Background="#4d88ff">
+                <Button x:Name="ToggleButton" VerticalAlignment="Top" HorizontalAlignment="Right" Width="40" Height="40" Command="{Binding OpenSideBarCommand}"
+                        Content="{Binding SidebarControllerText}" FontSize="20" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+
+                <TabControl x:Name="TabControlSidebar" SelectedIndex="{Binding SelectedTabIndex}" Margin="0 40 0 0">
+                    <TabControl.Template>
+                        <ControlTemplate TargetType="TabControl">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <DockPanel IsItemsHost="True" LastChildFill="False" Grid.Column="0" Background="#4d88ff"/>
+                                <ContentPresenter ContentSource="SelectedContent" Grid.Column="1"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </TabControl.Template>
+
+                    <TabItem Tag="overview" DockPanel.Dock="Top">
+                        <TabItem.Header>
+                            <components:TabItemHeader Text="{Binding DataContext.TextOverviewTab, RelativeSource={RelativeSource AncestorType=Window}}" Icon="../Images/Icones/Sidebar/Overview_Icone.png" />
+                        </TabItem.Header>
+                    </TabItem>
+                    <TabItem Tag="savework_handler" DockPanel.Dock="Top">
+                        <TabItem.Header>
+                            <components:TabItemHeader Text="{Binding DataContext.TextSaveWorkHandlerTab, RelativeSource={RelativeSource AncestorType=Window}}" Icon="../Images/Icones/Sidebar/SaveWorkHandler_Icone.png" />
+                        </TabItem.Header>
+                    </TabItem>
+                    <TabItem Tag="save_launcher" DockPanel.Dock="Top">
+                        <TabItem.Header>
+                            <components:TabItemHeader Text="{Binding DataContext.TextSaveLauncherTab, RelativeSource={RelativeSource AncestorType=Window}}" Icon="../Images/Icones/Sidebar/SaveLauncher_Icone.png"/>
+                        </TabItem.Header>
+                    </TabItem>
+                    
+                    <TabItem Tag="parameters" DockPanel.Dock="Bottom">
+                        <TabItem.Header>
+                            <components:TabItemHeader Icon="../Images/Icones/Sidebar/Parameters_Icone.png" Text="{Binding DataContext.TextParametersTab, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                        </TabItem.Header>
+                    </TabItem>
+                </TabControl>
+            </Grid>
+
+            <Grid x:Name="ContentArea" Grid.Column="1" Background="White">
+                <Frame x:Name="FrameOverview" NavigationUIVisibility="Hidden" Source="../Overview/OverviewTab.xaml" Visibility="{Binding FrameOverviewVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                <Frame x:Name="FrameSaveWorkHandler" NavigationUIVisibility="Hidden" Source="../SaveWorkHandler/SaveWorkHandlerTab.xaml" Visibility="{Binding FrameSaveWorkHandlerVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                <Frame x:Name="FrameSaveLauncher" NavigationUIVisibility="Hidden" Source="../SaveLauncher/SaveLauncherTab.xaml" Visibility="{Binding FrameSaveLauncherVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                <Frame x:Name="FrameParameters" NavigationUIVisibility="Hidden" Source="../Parameters/ParametersTab.xaml" Visibility="{Binding FrameParametersVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

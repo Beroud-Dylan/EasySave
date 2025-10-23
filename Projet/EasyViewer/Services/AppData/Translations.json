@@ -1,0 +1,100 @@
+{
+  "fr": {
+    "enum-to-string-save-type-total": "TOTALE",
+    "enum-to-string-save-type-differential": "DIFFÉRENTIELLE",
+    "enum-to-string-save-type-unknown": "INCONNUE",
+
+    "enum-to-string-save-state-getfiles": "RÉCUPÉRATION-FICHIERS",
+    "enum-to-string-save-state-filterfiles": "FILTRAGE",
+    "enum-to-string-save-state-save": "COPIE",
+    "enum-to-string-save-state-end": "FIN",
+    "enum-to-string-save-state-error": "ERREUR",
+    "enum-to-string-save-state-unknown": "INCONNU",
+
+    "log-information": "Ceci est un log d'information",
+    "log-warning": "Attention, un comportement étrange est apparu",
+    "log-error": "Une erreur est apparue",
+
+    "tranlator-get-possible-languages-error": "Erreur lors de la récupération des langages possibles : {0}",
+    "translator-no-key-language-found": "Aucune clé de langue trouvée",
+    "translator-set-key-language-error": "Erreur lors de la modification de la langue",
+    "translator-this-language": "Français",
+
+    "web-socket-client-connection-success": "Connection au serveur WebSocket ({0}) réussi !",
+    "web-socket-client-connection-failed": "Connection impossible au serveur WebSocket ({0}) : {1}",
+    "web-socket-client-message-received-failed": "Erreur lors de la réception d'un message : {0}",
+    "web-socket-client-message-received-too-many-errors": "Trop d'erreurs reçu !",
+    "web-socket-client-message-received-big-failure": "Erreur fatale du client : {0}",
+
+    "process-handler-generic-error": "Erreur lors du traitement du message '{0}' : '{1}'",
+    "process-handler-incorrect-data-error": "Erreur lors du traitement des données. Ces données ne représentent pas un processus valide : {0}",
+
+    "overview-open-logs-label-text": "Ouvrir les logs",
+    "overview-open-logs-tooltip-text": "Cliquez ici pour ouvrir le fichier actuellement utilisé pour stocker les logs",
+    "overview-clear-logs-label-text": "Supprimer les logs",
+    "overview-clear-logs-tooltip-text": "Cliquez ici pour supprimer tous les fichiers existants de logs",
+    "overview-clear-console-label-text": "Effacer la console",
+    "overview-clear-console-tooltip-text": "Cliquez ici pour effacer la console (ça n'affecte pas les fichiers logs)",
+    "overview-running-processes-label-text": "Processus En Cours",
+    "overview-no-running-processes-label-text": "Aucun processus en cours",
+    "overview-no-log-label-text": "Aucun log présent",
+    "overview-connect-command-label": "Se Connecter",
+    "overview-ip-adress-label": "Adresse IP du Serveur",
+    "overview-connection-successful": "Connection au serveur {0} effectuée avec succès !",
+
+    "overview-already-connected": "L'application est déjà connecté à un serveur !",
+
+    "loading-text": "Veuillez Patienter",
+
+    "message-box-error-title": "Erreur"
+  },
+  "en": {
+    "enum-to-string-save-type-total": "TOTAL",
+    "enum-to-string-save-type-differential": "DIFFERENTIAL",
+    "enum-to-string-save-type-unknown": "UNKNOWN",
+
+    "enum-to-string-save-state-getfiles": "GET-FILES",
+    "enum-to-string-save-state-filterfiles": "FILTERING",
+    "enum-to-string-save-state-save": "COPYING",
+    "enum-to-string-save-state-end": "END",
+    "enum-to-string-save-state-error": "ERROR",
+    "enum-to-string-save-state-unknown": "UNKNOWN",
+
+    "log-information": "This is an informative log",
+    "log-warning": "Warning, an unexpected behavior occured",
+    "log-error": "An error occured",
+
+    "tranlator-get-possible-languages-error": "Error when loading all the possible languages : {0}",
+    "translator-no-key-language-found": "No key language found",
+    "translator-set-key-language-error": "Error when modifying the app language",
+    "translator-this-language": "English",
+
+    "web-socket-client-connection-success": "WebSocket server connection ({0}) successful !",
+    "web-socket-client-connection-failed": "WebSocket server connection impossible ({0}) : {1}",
+    "web-socket-client-message-received-failed": "Error while receiving a new message : {0}",
+    "web-socket-client-message-received-too-many-errors": "Too many errors !",
+    "web-socket-client-message-received-big-failure": "Fatal error from the client : {0}",
+
+    "process-handler-generic-error": "Error while processing message '{0}' : '{1}'",
+    "process-handler-incorrect-data-error": "Error while processing data. This type of data is not a valid process : {0}",
+
+    "overview-open-logs-label-text": "Open logs",
+    "overview-open-logs-tooltip-text": "Click here to open the current file used to store logs",
+    "overview-clear-logs-label-text": "Clear logs",
+    "overview-clear-logs-tooltip-text": "Click here to delete all existing log files",
+    "overview-clear-console-label-text": "Clear console",
+    "overview-clear-console-tooltip-text": "Click here to clear the console (it doesn't affect the log file)",
+    "overview-running-processes-label-text": "Running Processes",
+    "overview-no-running-processes-label-text": "No process running",
+    "overview-no-log-label-text": "No log here",
+    "overview-connect-command-label": "Connect",
+    "overview-ip-adress-label": "Server IP Address",
+    "overview-connection-successful": "Connection to the server {0} successful !",
+
+    "overview-already-connected": "The application is already connected to a server !",
+
+    "loading-text": "Please wait",
+
+    "message-box-error-title": "Error"
+  }
+}

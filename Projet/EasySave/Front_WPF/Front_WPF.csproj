@@ -1,0 +1,86 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Pages\Images\Logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Pages\Images\Fonds\font_1.jpeg" />
+    <None Remove="Pages\Images\go_back_arrow.png" />
+    <None Remove="Pages\Images\Icones\Buttons\Pause.png" />
+    <None Remove="Pages\Images\Icones\Buttons\Resume.png" />
+    <None Remove="Pages\Images\Icones\Buttons\Trash.png" />
+    <None Remove="Pages\Images\Icones\copy.png" />
+    <None Remove="Pages\Images\Icones\delete.png" />
+    <None Remove="Pages\Images\Icones\paste.png" />
+    <None Remove="Pages\Images\Icones\Sidebar\Overview_Icone.png" />
+    <None Remove="Pages\Images\Icones\Sidebar\SaveLauncher_Icone.png" />
+    <None Remove="Pages\Images\Icones\Sidebar\SaveWorkHandler_Icone.png" />
+    <None Remove="Pages\Images\Logo.ico" />
+    <None Remove="Pages\Images\Logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Extended.Wpf.Toolkit" Version="4.7.25103.5738" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
+    <PackageReference Include="System.Management" Version="9.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kernel\Kernel.csproj" />
+    <ProjectReference Include="..\Services\Services.csproj" />
+    <ProjectReference Include="..\WebSocketServer\WebSocketServer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Pages\Images\Fonds\font_1.jpeg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\go_back_arrow.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\Buttons\Pause.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\Buttons\Resume.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\Buttons\Trash.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\copy.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\delete.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\paste.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\Sidebar\Parameters_Icone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\Sidebar\Overview_Icone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\Sidebar\SaveLauncher_Icone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Icones\Sidebar\SaveWorkHandler_Icone.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\Images\Logo.ico" />
+    <Resource Include="Pages\Images\Logo.ico">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Content Include="Pages\Images\Logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

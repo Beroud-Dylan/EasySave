@@ -1,0 +1,151 @@
+﻿<Page x:Class="Front_WPF.Pages.Overview.OverviewTab"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Front_WPF.Pages.Overview"
+      xmlns:component="clr-namespace:Front_WPF.Components"
+      xmlns:converters="clr-namespace:Front_WPF.Logics.Converters"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="OverviewTab">
+    <Page.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
+        <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisConverter" />
+        <converters:LogRowToStringConverter x:Key="LogRowToStringConverter" />
+        <converters:LogRowTypeToColorConverter x:Key="LogRowTypeToColorConverter" />
+        <converters:NumberFilesLeftOverTotalNumberFilesConvertor x:Key="NumberFilesLeftOverTotalNumberFilesConvertor"/>
+        <converters:SaveStateToStringConvertor x:Key="SaveStateToStringConvertor"/>
+    </Page.Resources>
+    <Grid>
+        <StackPanel Visibility="{Binding IS_ASYNCHRONOUS_PROCESS_EXECUTING, Converter={StaticResource BoolToVisConverter}}" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <component:LoadingCircle Height="80" Width="80" Margin="10, 0" Duration="0:0:1.5">
+                <component:LoadingCircle.SpinnerColor>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF25DFF7"/>
+                        <GradientStop Color="#FF0FA5B9" Offset="1"/>
+                    </LinearGradientBrush>
+                </component:LoadingCircle.SpinnerColor>
+            </component:LoadingCircle>
+            <Label x:Name="AnimatedTextBlock" Content="{Binding WaitLoadingText}" FontSize="24" FontFamily="Microsoft YaHei UI" HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <Grid Visibility="{Binding IS_ASYNCHRONOUS_PROCESS_EXECUTING, Converter={StaticResource InverseBoolToVisConverter}}" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border BorderThickness="1" BorderBrush="#4d88ff" Margin="10 0">
+                <Grid Grid.Column="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Logs" TextAlignment="Center" FontWeight="Bold" FontSize="18" HorizontalAlignment="Stretch" FontFamily="Microsoft YaHei UI" Background="#4d88ff" Padding="0 10"/>
+                        <ListBox Grid.Row="1" ScrollViewer.CanContentScroll="True" ItemsSource="{Binding LogRowsList}" BorderBrush="#4d88ff" Visibility="{Binding AreLogsHere, Converter={StaticResource BoolToVisConverter}}" MinWidth="200">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding ., Converter={StaticResource LogRowToStringConverter}}" Foreground="{Binding ., Converter={StaticResource LogRowTypeToColorConverter}}" MaxWidth="400" TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Grid.Row="1" Text="{Binding NoLogLabelText}" FontSize="18" FontStyle="Italic" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding AreLogsHere, Converter={StaticResource InverseBoolToVisConverter}}"/>
+                    </Grid>
+
+                    <StackPanel Grid.Row="1" Orientation="Vertical">
+                        <Button Content="{Binding OpenLogsLabelText}" Margin="20 20 20 0" ToolTip="{Binding OpenLogsTooltipText}" Command="{Binding OpenLogsCommand}" />
+                        <Button Content="{Binding ClearConsoleLogsLabelText}" Style="{StaticResource redbuttons}" Margin="20 10 20 10" ToolTip="{Binding ClearConsoleLogsTooltipText}" Command="{Binding ClearConsoleLogsCommand}" />
+                        <Button Content="{Binding ClearLogsLabelText}" Style="{StaticResource redbuttons}" ToolTip="{Binding ClearLogsTooltipText}" Command="{Binding ClearLogsCommand}" Margin="20 0 20 20" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <Border Grid.Column="1" BorderBrush="#4d88ff" BorderThickness="1">
+                <Grid Grid.Row="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="{Binding RunningProcessesLabelText}" FontWeight="Bold" FontSize="18" TextAlignment="Center"  HorizontalAlignment="Stretch" FontFamily="Microsoft YaHei UI" Background="#4d88ff" Padding="0 10"/>
+                    <ListBox Grid.Row="1" ScrollViewer.CanContentScroll="True" ItemsSource="{Binding DisplayedSaveWorksList}" BorderBrush="#4d88ff" Visibility="{Binding AreProcessesRunning, Converter={StaticResource BoolToVisConverter}}" HorizontalContentAlignment="Stretch">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" Width="Auto"/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderThickness="1" BorderBrush="#4d88ff" Background="Transparent" Margin="5">
+                                    <Grid>
+                                        <StackPanel Visibility="{Binding IS_ASYNCHRONOUS_PROCESS_EXECUTING, Converter={StaticResource BoolToVisConverter}}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <component:LoadingCircle Height="80" Width="80" Margin="10, 0" Duration="0:0:1.5">
+                                                <component:LoadingCircle.SpinnerColor>
+                                                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                                        <GradientStop Color="#FF25DFF7"/>
+                                                        <GradientStop Color="#FF0FA5B9" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </component:LoadingCircle.SpinnerColor>
+                                            </component:LoadingCircle>
+                                            <Label x:Name="AnimatedTextBlock" Content="{Binding WaitLoadingText}" FontSize="24" FontFamily="Microsoft YaHei UI" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+
+                                        <Grid Grid.Row="0" Visibility="{Binding IS_ASYNCHRONOUS_PROCESS_EXECUTING, Converter={StaticResource InverseBoolToVisConverter}}">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+
+                                            <TextBlock Grid.Row="0" Text="{Binding Name}" FontWeight="Bold" FontSize="14" TextAlignment="Center" FontFamily="Microsoft YaHei UI" Background="#4d88ff" Padding="0 10"/>
+                                            <TextBlock Grid.Row="1" Text="{Binding State, Converter={StaticResource SaveStateToStringConvertor}}" Foreground="#4d88ff" FontStyle="Italic" HorizontalAlignment="Center" FontFamily="Microsoft YaHei UI" Padding="0 5"/>
+                                            <Grid Grid.Row="2" HorizontalAlignment="Stretch">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <Grid Grid.Column="0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <ProgressBar Grid.Column="0" Value="{Binding Progression}" Minimum="0" Maximum="1" Height="20" MinWidth="200" Margin="5"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Progression, StringFormat={}{0:P}}" HorizontalAlignment="Right" Margin="5"/>
+                                                </Grid>
+
+                                                <TextBlock Grid.Column="1" Text="{Binding ., Converter={StaticResource NumberFilesLeftOverTotalNumberFilesConvertor}}" HorizontalAlignment="Right" Margin="30 5 5 5"/>
+                                            </Grid>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="3" HorizontalAlignment="Center">
+                                                <Button x:Name="PauseSaveButton" Margin="10" Command="{Binding PauseProcessCommand}" Visibility="{Binding IsPaused, Converter={StaticResource InverseBoolToVisConverter}}">
+                                                    <Image Source="../Images/Icones/Buttons/Pause.png" Width="20" Height="20" />
+                                                </Button>
+                                                <Button x:Name="ResumeSaveButton" Margin="10" Command="{Binding ResumeProcessCommand}" Visibility="{Binding IsPaused, Converter={StaticResource BoolToVisConverter}}">
+                                                    <Image Source="../Images/Icones/Buttons/Resume.png" Width="20" Height="20"/>
+                                                </Button>
+                                                <Button x:Name="CancelSaveButton" Style="{StaticResource redbuttons}" Command="{Binding CancelProcessCommand}" Margin="10" Content="X" Width="40" Height="40" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Grid.Row="1" Text="{Binding NoRunningProcessesLabelText}" FontSize="18" FontStyle="Italic" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding AreProcessesRunning, Converter={StaticResource InverseBoolToVisConverter}}"/>
+                </Grid>
+            </Border>
+
+        </Grid>
+        
+    </Grid>
+</Page>
